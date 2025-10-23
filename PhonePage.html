@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: arial;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      background: rgb(33, 33, 33);
+      height: 100px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    .left {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      margin-left: 10px;
+    }
+
+    .navbar .left img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px;
+      transition-duration: 0.5s;
+      border-radius: 50%;
+      cursor: pointer ;
+    }
+   .navbar .left img:hover {
+      background: rgba(128, 128, 128, 0.358);
+    }
+    .right {
+      display: flex;
+      align-items: center;
+      margin-right: 10px;
+      font-size: 5vh;
+      color: white;
+      transition-duration: 0.4s;
+      cursor: pointer;
+      position: relative;
+    }
+    .right i {
+       padding: 10px;
+       border-radius: 5px;
+    }
+    .right i:hover {
+      background: rgba(128, 128, 128, 0.342);
+     
+    }
+    .mainbody {
+      display: flex;
+      flex-direction: column;
+      margin-top: 100px;
+    }
+    .categories-div {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+       margin-bottom: 100px;
+
+    }
+    .categories {
+      margin: 10% 10% 0 10%;
+      display: grid;
+      row-gap: 15%;
+      column-gap: 5%;
+      
+      grid-template-columns: 1fr 1fr;
+    }
+    .cat-card {
+      color: white;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      border-radius: 10px;
+      align-items: center;
+      cursor: pointer;
+      transition-duration: 0.4s;
+      background: rgba(32, 91, 32, 0.5);
+    }
+    .cat-card:hover {
+      opacity: 85%;
+    }
+    .cat-card i {
+      color: black;
+      margin-top: 20px;
+      font-size: 40px;
+    }
+    .list-div {
+      display: flex;
+      flex-direction: column;
+      font-weight: bold;
+    }
+    .list {
+      display: flex;
+      width: 100%;
+      background: rgba(128, 128, 128, 0.021);
+      flex-direction: grid;
+      /* grid-template-columns: repeat(auto-fit,minmax(100px,1fr));? */
+      grid-template-rows: 1fr 1fr;
+      overflow-x: scroll  ;
+    }
+    .list-card {
+      display: flex;
+      flex-direction: column;
+      border:1px solid gray;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition-duration: 0.4s;
+      box-shadow: 0px 0px 5px gray;
+      font-weight: bold;
+    }
+    .list-card:hover {
+      background: rgba(128, 128, 128, 0.251);
+      margin: -10px;
+      /* padding: 25px; */
+    }
+    .list-card button {
+      background: rgb(43, 43, 43);
+      border: none;
+      color: white;
+      padding: 8px 16px 8px 16px;
+      transition-duration: 0.4s;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .list-card button:hover {
+      background: rgb(16, 16, 16);
+    }
+    .list-card button:active {
+      background: black;
+    }
+    .cardName {
+      font-size: large;
+      margin-top: 5px;
+    }
+    .cardPrice {
+      font-size: x-large;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+    .productsName {
+      font-size: 25px;
+      text-align: center;
+      border-top: 1px solid gray;
+      padding-top: 1%;
+      /* text-shadow: 1px 1px 1px gray; */
+      
+    }
+    
+    .cartBarDiv {
+      position: fixed;
+      top: 100px;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      /* background: rgb(143, 182, 143); */
+      background: white;
+      flex-direction: column;
+      z-index: 5;
+      display: none;
+      border-left: 2px solid gray;
+    }
+    .activeCart {
+      display: flex;
+    }
+    .cartBar {
+      height: 100%;
+      position: relative;
+
+    }
+    .cartText {
+      position: absolute;
+      top: 0;
+      height: 50px;
+      left: 0;right: 0;
+      text-align: center;
+      border-bottom: 1px solid gray;
+      /* font-weight: bold; */
+      font-size: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center ;
+    }
+    .cartButton {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      width: 100%;
+      
+    }
+    .cartButton button{
+      width: 100%;
+      height: 50px;
+      background: rgb(148, 191, 148);
+      font-weight: bold;
+      border: none;
+      transition-duration: 0.4s;
+      cursor: pointer;
+    }
+    .cartButton button:hover {
+      background: rgb(136, 196, 136);
+    }
+    .cartList {
+      position: absolute;
+      top: 50px;
+      bottom: 50px;
+      width: 100%;
+      overflow-x: scroll;
+    }
+    .cartCard {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid gray;
+      margin: 5px;
+    }
+    .cartImg {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cartName {
+      font-weight: bold;
+      text-align: center;
+    }
+    .cartPrice {
+      text-align: center;
+      margin: 5px;
+      font-size: large;
+      font-weight: bolder;
+    }
+    .cartQuantity {
+      text-align: center;
+    }
+    .cartQuantity button {
+      background: transparent;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      transition-duration: 0.4s;
+      cursor: pointer;
+    }
+    .cartQuantity button:hover {
+      background: rgba(128, 128, 128, 0.263);
+    }
+    .cartCardButton {
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      border: none;
+    }
+    .cartCardButton button {
+      border-radius: 5px;
+      font-weight: bold;
+      background: rgb(198, 4, 4);
+      color: white;
+      border: none;
+      padding: 10px;
+      margin: 10px;
+      cursor: pointer;
+      transition-duration: 0.4s;
+    }
+     .cartCardButton button:hover {
+      opacity: 80%;
+     }
+     .cartCardButton button:active {
+      opacity: 60%;
+     }
+     .brands-div {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+      column-gap: 10px;
+      row-gap: 20px;
+      margin: 5vw;
+     }
+     .brand {
+      background: rgba(128, 128, 128, 0.091);
+       border-radius: 5px;
+      display: flex;
+      align-items: center;
+      transition-duration: 0.5s;
+      cursor: pointer;
+      justify-content: center;
+      filter: grayscale(80%);
+     }
+     .brand:hover {
+      background: rgba(128, 128, 128, 0.425);
+      filter: none;
+     }
+     .brand:active {
+     background: rgba(128, 128, 128, 0.646);
+     }
+     .brand img {
+      width: 100px;
+     }
+     .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(30vw,1fr));
+      row-gap: 20px;
+      column-gap: 20px;
+      margin: 10px;
+     }
+     .pop-card-div {
+      position: fixed;
+      top: 20%;
+      bottom: 10%;
+      right: 25%;
+      left: 25%;
+      box-shadow: 0 0 10px gray;
+      border-radius: 5px;
+      background: whitesmoke;
+      backdrop-filter: blur(5px);
+     }
+     .pop-card {
+      display: flex;
+      flex-direction: row;
+      height: 100%;
+      position: relative;
+     }
+     .pop-card .left {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 5px;
+     }
+
+     .pop-card .right {
+      border-left: 1px solid rgba(128, 128, 128, 0.578);
+      padding-left: 10px;
+      padding-top: 8%;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      cursor: unset  ;
+      background: rgb(224, 224, 224);
+      width: 100%;
+     }
+     .close-button {
+      position: absolute;
+      top: 1%;
+      right: 0;
+      background: rgb(33, 33, 33);
+      color: white;
+      padding: 4px;
+      border-radius: 2px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .pop-card-price {
+      font-size: large;
+      text-align: left;
+      margin-top: 10%;
+      width: 100%;
+      text-align: left;
+      font-size: 25px;
+    }
+    .pop-card-name {
+      width: 100%;
+      text-align: left;
+    }
+    .pop-card-button {
+      position: absolute;
+      font-size: x-large;
+      bottom: 2%;
+      
+    }
+
+    .pop-card-img img{
+      height: 300px;
+    }
+    .pop-card-type {
+      color: rgb(79, 78, 78);
+      font-size: medium;
+      width: 100%;
+      text-align: left;
+    }
+    .pop-card-button button {
+      background: rgb(16, 16, 16);
+      color: white;
+      padding: 10px 45px;
+      border-radius: 5px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition-duration: 0.4s;
+    }
+    .pop-card-button button:hover {
+      background: rgb(36, 35, 35);
+      
+    }
+    .pop-card-desc {
+      color: rgb(69, 69, 69);
+      font-size: medium;
+      font-weight:100;
+      margin: 20px 0px;
+    }
+    .pop-card-bg {
+      position: fixed;
+      top: 0; bottom: 0; left: 0; right: 0;
+      backdrop-filter: blur(5px);
+      background: rgba(41, 41, 41, 0.171);
+      display: none;
+    }
+    .active-product-popup-div {
+      display: block;
+    }
+    .cartIconDiv {
+      position: relative;
+    }
+    .TotalcartQuantity {
+      position: absolute;
+      top: -10px;
+      right: 0;
+      font-size: small;
+      background: red;
+      border-radius: 5px;
+      padding: 5px;
+    }
+    .banner-div {
+      position: relative;
+    }
+    .banner-div img {
+      position: relative;
+    }
+    .slideshow-left {
+      position: absolute;
+      left: 1%;
+      top: 30%;
+      align-items: center;
+      height: 40%;
+    }
+    .banner-div button {
+      height: 50%;
+      background: rgba(50, 50, 50, 0.425);
+      border: none;
+      color: white;
+      font-size: larger;
+      border-radius: 4px;
+      transition-duration: 0.4s;
+      cursor: pointer;
+    }
+    .banner-div button:hover {
+      background: rgba(50, 50, 50, 0.6);
+    }
+    .slideshow-right {
+      position: absolute;
+      right: 1%;
+      top: 30%;
+      align-items: center;
+      height: 40%;
+    }
+    .banner-div img {
+      transition-duration: 0.4s;
+      
+    }
+  </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="border-radius: 50%;"  onclick="window.location.href='Homepage.html'" class="left">  <img src="images/blackbglogo.png" height="80px"></div>
+        <div class="right">
+          <i class="fa-solid fa-user"></i>
+          <div class="cartIconDiv">  
+            <i onclick="cart()" style="margin-left:2vw" class="fa-solid fa-cart-shopping"></i> 
+            <div class="TotalcartQuantity">0</div>
+          </div>
+          </div>
+    </div>
+    <div class="cartBarDiv">
+        <div class="cartBar">
+            <div class="cartText">
+              Cart
+            </div>
+            <div class="cartList">
+                <div class="cartCard">
+                    <div class="cartImg"> <img src="images/iphone13promax.png" height="150px"> </div>
+                    <div class="cartName">iPhone 13 Pro Max</div>
+                    <div class="cartPrice">800 $</div>
+                    <div class="cartQuantity">1</div>
+                    <div class="cartCardButton"> <button>Remove </button> </div>
+                </div>
+
+
+            </div>
+            <div class="cartButton">
+                <button onclick="Checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+    <div class="mainbody">
+        <div class="banner-div">
+            <img class="slideshow" src="images/banner2.png" width="100%">
+            <div onclick="leftSlideshow()" class="slideshow-left"><button class="slideshow-left"> < </button></div>
+            <div onclick="rightSlideshow()" class="slideshow-right"><button class="slideshow-right"> > </button> </div>
+            
+        </div>
+
+        <div class="brands-div">
+            <div onclick="sortBrand('Apple')" class="brand"> <i style="font-size: 120px;" class="fa-brands fa-apple"></i> </div>
+            <div onclick="sortBrand('Samsung')" class="brand"> <img src="images/Samsung.PNG" > </div>
+            <div onclick="sortBrand('Oppo')" class="brand"> <img src="images/Oppo.png" > </div>
+            <div onclick="sortBrand('Vivo')" class="brand"> <img src="images/vivo.PNG" > </div>
+            <div onclick="sortBrand('Realme')" class="brand"> <img src="images/realme.png" > </div>
+            <div onclick="sortBrand('mi')" class="brand"> <img src="images/mi.PNG" > </div>
+        </div>
+
+        <div class="lists-div" id="Featured">
+            <div class="products-grid">
+
+
+                <div class="list-card">
+                    <div class="cardImg"><img src="images/iphone14promax.png" height="180px">  </div>
+                    <div class="cardName">iPhone 14 Pro Max</div>
+                    <div class="cardPrice">40 $</div>
+                    <div class="cardButton"><button onclick="addToCart()">Add To Cart</button></div>
+                </div>
+
+                <div class="list-card">
+                    <div class="cardImg"><img src="images/iphone14promax.png" height="180px">  </div>
+                    <div class="cardName">iPhone 14 Pro Max</div>
+                    <div class="cardPrice">40 $</div>
+                    <div class="cardButton"><button onclick="addToCart()">Add To Cart</button></div>
+                </div>
+
+                
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+  <div class="pop-card-bg">
+    <div class="pop-card-div">
+      
+        <div class="pop-card">
+          <div class="left"> <div class="pop-card-img"> <img src="images/iphone14promax.png" > </div> </div>
+          <div class="right">
+            <div class="pop-card-name">iPhone 14 Pro Max</div>
+            <div class="pop-card-type">Phones</div>
+            <div class="pop-card-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime </div>
+            <div class="pop-card-price">800 $</div>
+          <div class="pop-card-button"> <button>Add To Cart</button> </div>
+          <div onclick="deActivePopup()" class="close-button">X</div>
+          </div>
+        </div>
+
+    </div>
+    </div>
+    <script>
+      adminList=[
+        {
+          name:"Samsung S24 Ultra",
+          price:100,
+          quantity:1,
+          brand:"Samsung",
+          type:"Phone",
+          image:"S24-Ultra.png"
+        },
+        {
+          name:"iPhone 14 Pro Max",
+          price:700,
+          quantity:1,
+          brand:"Apple",
+          type:"Phone",
+          image:"iphone14promax.png"
+        },
+        {
+          name:"Realme GT 7 Pro",
+          price:500,
+          quantity:1,
+          brand:"Realme",
+          type:"Phone",
+          image:"realmegt7pro.png"
+        },
+        {
+          name:"iPhone 13 Pro Max",
+          price:550,
+          quantity:1,
+          brand:"Apple",
+          type:"Phone",
+          image:"iphone13promax.png"
+        },
+        {
+          name:"Realme 12",
+          quantity:1,
+          price:150,
+          brand:"Realme",
+          type:"Phone",
+          image:"realme12.png"
+        },
+        {
+          name:"Samsung S22",
+          quantity:1,
+          type:"Phone",
+          price:200,
+          brand:"Samsung",
+          
+          image:"s22.png"
+        },
+        {
+          name:"Oppo Reno 14F",
+          quantity:1,
+          type:"Phone",
+          price:220,
+          image:"Opporeno14f.png",
+          brand:"Oppo"
+        },
+        {
+          name:"Vivo X200",
+          quantity:1,
+          type:"Phone",
+          price:1220,
+          image:"vivox200.png",
+          brand:"Vivo"
+        },
+        // {
+        //   name:"Google Pixel 7",
+        //   image:"pixel7.png",
+        //   brand:"Vivo",
+        //   price:323,
+        //   quantity:1
+        // }
+        
+
+
+      ];
+
+      cartBarCounter=0;
+      function cart() {
+        if (cartBarCounter==0) {cartBarCounter=1;cartActive()}
+        else {cartBarCounter=0;cartDeActive()}
+      }
+      function cartActive() {
+        // console.log("MEAO")
+        document.querySelector('.cartBarDiv').classList.add('activeCart')
+      }
+      function cartDeActive() {
+        document.querySelector('.cartBarDiv').classList.remove('activeCart')
+      }
+      render()
+      function render() {
+      
+      document.querySelector(".products-grid").innerHTML=``;
+      for (i=0;i<adminList.length;i++) {
+      document.querySelector(".products-grid").innerHTML+=`
+        <div onclick='productPopup(${i});addToRecent(${i})' class="list-card">
+                    <div class="cardImg"><img src="images/${adminList[i].image}" height="170px">  </div>
+                    <div class="cardName">${adminList[i].name}</div>
+                    <div class="cardPrice">${adminList[i].price} $</div>
+                    <div class="cardButton"><button onclick="addToCart(${i})">Add To Cart</button></div>
+                </div>
+      `;
+      }
+    }
+  
+      function addToCart(i){
+        
+        userCart=[];
+        inCart=false;
+        userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+        for (j=0;j<userCart.length;j++) {
+          if (userCart[j].image==adminList[i].image) {
+              inCart=true;
+              break;
+          }
+        }
+        if (inCart) {console.log(userCart[j].quantity++);  }
+        else {
+        userCart.push(adminList[i]);
+        }
+        localStorage.setItem("userCart120",JSON.stringify(userCart));
+        renderCart()
+        
+        
+      }
+      renderCart()
+      function renderCart() {
+        userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+        totalQuantity=0;
+        document.querySelector('.cartList').innerHTML="";
+        for (i=0;i<userCart.length;i++) {
+            document.querySelector('.cartList').innerHTML+=`
+            <div class="cartCard">
+                    <div class="cartImg"> <img src="images/${userCart[i].image}" height="150px"> </div>
+                    <div class="cartName">${userCart[i].name}</div>
+                    <div class="cartPrice">${userCart[i].price} $</div>
+                    <div class="cartQuantity"><button onclick="decreaseQuantity(${i})">-</button> ${userCart[i].quantity} <button onclick="increaseQuantity(${i})">+</button></div>
+                    <div class="cartCardButton"> <button onclick="removeCartItem(${i})">Remove </button> </div>
+                </div>
+            `
+            totalQuantity+=userCart[i].quantity;
+            
+        }
+        console.log(totalQuantity);
+        document.querySelector('.TotalcartQuantity').innerHTML=totalQuantity;
+      }
+      function removeCartItem(i) {
+         userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+         userCart.splice(i,1);
+         localStorage.setItem("userCart120",JSON.stringify(userCart));
+         renderCart()
+      }
+      function Checkout() {
+         userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+         if (userCart.length>0) {
+        window.location.href="CheckOutPage.html"
+         }
+      }
+      function sortBrand(br) {
+        document.querySelector('.products-grid').innerHTML="";
+        for (j=0;j<adminList.length;j++) {
+          if (adminList[j].brand===br) {
+            console.log(adminList[j]);
+            document.querySelector(".products-grid").innerHTML+=`
+              <div onclick='productPopup(${j})' class="list-card">
+                    <div class="cardImg"><img src="images/${adminList[j].image}" height="170px">  </div>
+                    <div class="cardName">${adminList[j].name}</div>
+                    <div class="cardPrice">${adminList[j].price} $</div>
+                    <div class="cardButton"><button onclick="addToCart(${j})">Add To Cart</button></div>
+                </div>
+      `;
+          }
+        }
+      }
+      popupCounter=0;
+      function productPopup(i) {
+        
+        activePopup(i)
+        // if (popupCounter==0) {popupCounter=1;activePopup()}
+        // else {popupCounter=0;deActivePopup()}
+      }
+      function activePopup(index) {
+        console.log("Active")
+        document.querySelector('.pop-card-bg').classList.add("active-product-popup-div");
+        document.querySelector('.pop-card').innerHTML=``;
+        document.querySelector('.pop-card').innerHTML+=`
+          <div class="pop-card">
+          <div class="left"> <div class="pop-card-img"> <img src="images/${adminList[index].image}" > </div> </div>
+          <div class="right">
+            <div class="pop-card-name">${adminList[index].name}</div>
+            <div class="pop-card-type">${adminList[index].type}</div>
+            <div class="pop-card-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime </div>
+            <div class="pop-card-price">${adminList[index].price} $</div>
+          <div class="pop-card-button"> <button onclick="addToCart(${index})">Add To Cart</button> </div>
+          <div onclick="deActivePopup()" class="close-button">X</div>
+          </div>
+        </div>
+        `;
+      }
+      function deActivePopup() {
+        document.querySelector('.pop-card').innerHTML=``;
+        document.querySelector('.pop-card-bg').classList.remove("active-product-popup-div")
+        console.log("Deactive")
+      }
+
+     let slideshowInterval= setInterval(() => {
+          rightSlideshow();
+      }, 7000);
+
+      
+
+      let slideshowCounter=1;
+
+      function rightSlideshow() {
+        
+        slideshowCounter+=1;
+        if (slideshowCounter>=6) {slideshowCounter=1;}
+        document.querySelector('.slideshow').src=`images/banner${slideshowCounter}.png`;
+      }
+      function leftSlideshow() {
+        slideshowCounter-=1;
+        if (slideshowCounter==0) {slideshowCounter=5;}
+        document.querySelector('.slideshow').src=`images/banner${slideshowCounter}.png`;
+
+      }
+      function increaseQuantity(i) {
+         userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+         userCart[i].quantity++;
+         localStorage.setItem("userCart120",JSON.stringify(userCart));
+         renderCart()
+      }
+      function decreaseQuantity(i) {
+         userCart=JSON.parse(localStorage.getItem("userCart120")) || [];
+         userCart[i].quantity--;
+         localStorage.setItem("userCart120",JSON.stringify(userCart));
+         renderCart()
+      }
+      function addToRecent(i) {
+        userCart=[];
+        inCart=false;
+        userCart=JSON.parse(localStorage.getItem("userRecent120")) || [];
+        for (j=0;j<userCart.length;j++) {
+          if (userCart[j].image==adminList[i].image) {
+              inCart=true;
+              break;
+          }
+        }
+        if (inCart) {console.log(userCart[j].quantity++);  }
+        else {
+        userCart.push(adminList[i]);
+        }
+        localStorage.setItem("userRecent120",JSON.stringify(userCart));
+      }
+    </script>
+</body>
+</html>
